@@ -58,10 +58,6 @@ export type {
   NotificationChannelPrefs,
 };
 
-function nowStamp() {
-  return new Date().toLocaleString([], { dateStyle: "short", timeStyle: "short" });
-}
-
 function makeId(prefix: string) {
   return `${prefix}-${Math.floor(1000 + Math.random() * 9000)}`;
 }
@@ -678,11 +674,11 @@ export const AdminDataProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         experienceYears: 1,
         totalDealsClosed: 0,
         documentsVerified: false,
-        idVerificationStatus: "Pending Doc Verification",
-        accountStatus: "Active",
-        bankVerified: false,
-        documents: [],
         registeredDate: new Date().toISOString().split("T")[0],
+        idVerificationStatus: "Pending Doc Verification" as const,
+        accountStatus: "Active" as const,
+        bankVerified: false,
+        documents: [] as PartnerDocument[],
         ...agentData,
         id: makeId("AGT"),
         activeListingsCount: 0,

@@ -166,10 +166,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       isAuthenticated: !!session?.token,
       isStaff: session?.role === "staff",
       isSuperAdmin: session?.role === "super_admin",
-      loginAsSuperAdmin: (email, name) => {
+      loginAsSuperAdmin: (email, _name) => {
         void loginWithEmail(email, "admin123");
       },
-      loginAsStaff: (staff) => {
+      loginAsStaff: (_staff) => {
         void loginWithEmail("staff@growra.com", "staff123");
       },
       loginWithEmail,

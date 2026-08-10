@@ -11,10 +11,12 @@ export class ApiError extends Error {
   }
 }
 
-export async function api<T = unknown>(
-  path: string,
-  options: RequestInit & { body?: unknown; token?: string | null } = {},
-): Promise<T> {
+type ApiOptions = Omit<RequestInit, "body"> & {
+  body?: unknown;
+  token?: string | null;
+};
+
+export async function api<T = unknown>(path: string, options: ApiOptions = {}): Promise<T> {
   const { body, token, headers, ...rest } = options;
   const res = await fetch(`${API_URL}${path.startsWith("/") ? path : `/${path}`}`, {
     ...rest,
