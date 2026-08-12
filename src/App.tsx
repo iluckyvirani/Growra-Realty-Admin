@@ -21,6 +21,11 @@ import { UsersPage } from "./pages/UsersPage";
 import { UserDetailPage } from "./pages/UserDetailPage";
 import { SettingsPage } from "./pages/SettingsPage";
 import { LoginPage } from "./pages/LoginPage";
+import { GrowraPropertiesPage } from "./pages/GrowraPropertiesPage";
+import { GrowraPropertyNewPage } from "./pages/GrowraPropertyNewPage";
+import { ShortsPage } from "./pages/ShortsPage";
+import { ShortNewPage } from "./pages/ShortNewPage";
+import { HeroBannerPage } from "./pages/HeroBannerPage";
 
 export default function App() {
   return (
@@ -37,6 +42,11 @@ export default function App() {
                     <Route index element={<DashboardPage />} />
                     <Route path="properties" element={<PropertiesPage />} />
                     <Route path="properties/:id" element={<PropertyDetailPage />} />
+                    <Route path="growra-properties" element={<GrowraPropertiesPage />} />
+                    <Route path="growra-properties/new" element={<GrowraPropertyNewPage />} />
+                    <Route path="shorts" element={<ShortsPage />} />
+                    <Route path="shorts/new" element={<ShortNewPage />} />
+                    <Route path="hero-banner" element={<HeroBannerPage />} />
                     <Route path="inquiries" element={<InquiriesPage />} />
                     <Route path="diary" element={<DiaryPage />} />
                     <Route path="live-chat" element={<LiveChatPage />} />

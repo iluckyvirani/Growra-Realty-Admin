@@ -3,7 +3,7 @@ import { Box, CircularProgress } from "@mui/material";
 import { useAuth } from "../context/AuthContext";
 
 /** Staff cannot open Settings / People management */
-const STAFF_BLOCKED_PREFIXES = ["/settings", "/users", "/owners-agents", "/staff"];
+const STAFF_BLOCKED_PREFIXES = ["/settings", "/users", "/owners-agents", "/staff", "/hero-banner"];
 
 export function RequireAuth() {
   const { isAuthenticated } = useAuth();

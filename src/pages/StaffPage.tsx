@@ -33,6 +33,7 @@ import { useAdminData } from "../context/AdminDataContext";
 import type { StaffMember } from "../context/AdminDataContext";
 import { PageHeader } from "../components/PageHeader";
 import { StatusChip } from "../components/SectionCard";
+import { formatLoginAt } from "../components/LoginHistoryPanel";
 import { useNavigate } from "react-router-dom";
 import { ApiError } from "../lib/api";
 
@@ -151,6 +152,7 @@ export function StaffPage() {
                 <TableCell>Role / Dept</TableCell>
                 <TableCell>Workload</TableCell>
                 <TableCell>Contact</TableCell>
+                <TableCell>Last login</TableCell>
                 <TableCell>Status</TableCell>
                 <TableCell align="right">Open</TableCell>
               </TableRow>
@@ -220,6 +222,11 @@ export function StaffPage() {
                     </Box>
                   </TableCell>
                   <TableCell>
+                    <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                      {formatLoginAt(staff.lastLoginAt)}
+                    </Typography>
+                  </TableCell>
+                  <TableCell>
                     <StatusChip label={staff.status} />
                   </TableCell>
                   <TableCell align="right" onClick={(e) => e.stopPropagation()}>
@@ -235,7 +242,7 @@ export function StaffPage() {
               ))}
               {sorted.length === 0 ? (
                 <TableRow>
-                  <TableCell colSpan={6} align="center" sx={{ py: 6 }}>
+                  <TableCell colSpan={7} align="center" sx={{ py: 6 }}>
                     <Typography color="text.secondary" variant="body2">
                       No staff accounts yet. Add staff to assign property verification and inquiry work.
                     </Typography>

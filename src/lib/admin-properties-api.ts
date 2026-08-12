@@ -4,11 +4,15 @@ import type { PropertyAvailability, PropertyItem, StaffMember } from "../data/mo
 type Ok<T> = { success: boolean; data: T; counts?: { total: number; pending: number; live: number } };
 
 export const adminPropertiesApi = {
-  list: (token: string, params?: { q?: string; availability?: string; city?: string }) => {
+  list: (
+    token: string,
+    params?: { q?: string; availability?: string; city?: string; listedBy?: "growra" | "partner" },
+  ) => {
     const qs = new URLSearchParams();
     if (params?.q) qs.set("q", params.q);
     if (params?.availability) qs.set("availability", params.availability);
     if (params?.city) qs.set("city", params.city);
+    if (params?.listedBy) qs.set("listedBy", params.listedBy);
     const suffix = qs.toString() ? `?${qs}` : "";
     return api<Ok<PropertyItem[]>>(`/admin/properties${suffix}`, { token });
   },

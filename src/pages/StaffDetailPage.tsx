@@ -22,6 +22,7 @@ import type { StaffMember } from "../context/AdminDataContext";
 import { useAuth } from "../context/AuthContext";
 import { PageHeader } from "../components/PageHeader";
 import { StatusChip } from "../components/SectionCard";
+import { LoginHistoryPanel, formatLoginAt } from "../components/LoginHistoryPanel";
 import { adminPropertiesApi } from "../lib/admin-properties-api";
 
 export function StaffDetailPage() {
@@ -147,6 +148,9 @@ export function StaffDetailPage() {
             <Typography variant="body2" sx={{ display: "flex", alignItems: "center", gap: 1 }}>
               <PhoneIcon fontSize="small" /> {staff.phone}
             </Typography>
+            <Typography variant="body2" color="text.secondary">
+              Last login: <strong>{formatLoginAt(staff.lastLoginAt)}</strong>
+            </Typography>
           </Stack>
           <Box sx={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 1.5, mt: 2.5 }}>
             <Box sx={{ p: 1.5, borderRadius: 2, bgcolor: "background.default", border: "1px solid", borderColor: "divider" }}>
@@ -228,6 +232,8 @@ export function StaffDetailPage() {
           )}
         </Card>
       </Box>
+
+      <LoginHistoryPanel userId={staff.id} />
 
       <Card sx={{ p: 2.5, mb: 2 }}>
         <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 1 }}>

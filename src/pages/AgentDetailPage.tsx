@@ -25,6 +25,7 @@ import { useAdminData } from "../context/AdminDataContext";
 import { PageHeader } from "../components/PageHeader";
 import { StatusChip } from "../components/SectionCard";
 import { PartnerKycPanel } from "../components/PartnerKycPanel";
+import { LoginHistoryPanel, formatLoginAt } from "../components/LoginHistoryPanel";
 
 export function AgentDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -73,6 +74,8 @@ export function AgentDetailPage() {
       />
 
       <PartnerKycPanel partnerType="agent" partner={agent} />
+
+      <LoginHistoryPanel userId={agent.id} />
 
       <Card sx={{ p: 2, mb: 2 }}>
         <Box
@@ -149,6 +152,14 @@ export function AgentDetailPage() {
               </Typography>
               <Typography variant="body2" sx={{ fontWeight: 800 }}>
                 {agent.totalDealsClosed}
+              </Typography>
+            </Box>
+            <Box>
+              <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 700, display: "block" }}>
+                LAST LOGIN
+              </Typography>
+              <Typography variant="body2" sx={{ fontWeight: 700 }}>
+                {formatLoginAt(agent.lastLoginAt)}
               </Typography>
             </Box>
           </Box>

@@ -6,16 +6,13 @@ import {
   Button,
   Card,
   Checkbox,
-  Chip,
   CircularProgress,
   Container,
-  Divider,
   FormControlLabel,
   IconButton,
   InputAdornment,
   Link,
   Snackbar,
-  Stack,
   TextField,
   Typography,
 } from "@mui/material";
@@ -26,9 +23,7 @@ import VisibilityOff from "@mui/icons-material/VisibilityOff";
 import LoginIcon from "@mui/icons-material/Login";
 import AdminPanelSettingsOutlinedIcon from "@mui/icons-material/AdminPanelSettingsOutlined";
 import HeadphonesOutlinedIcon from "@mui/icons-material/HeadphonesOutlined";
-import BadgeOutlinedIcon from "@mui/icons-material/BadgeOutlined";
 import { useAuth } from "../context/AuthContext";
-import { INITIAL_STAFF } from "../data/mockData";
 
 export function LoginPage() {
   const navigate = useNavigate();
@@ -63,8 +58,6 @@ export function LoginPage() {
     }
     finishLogin();
   };
-
-  const quickStaff = INITIAL_STAFF.filter((s) => s.status === "Active");
 
   return (
     <Box sx={{ display: "flex", minHeight: "100vh", width: "100%", bgcolor: "#FAF8F3" }}>
@@ -110,7 +103,7 @@ export function LoginPage() {
                   Admin / Staff Login
                 </Typography>
                 <Typography variant="body2" color="text.secondary">
-                  Any password works. Staff emails open staff mode.
+                  Sign in with your admin or staff account.
                 </Typography>
               </Box>
 
@@ -167,51 +160,6 @@ export function LoginPage() {
               <Button type="submit" variant="contained" disabled={loading} startIcon={!loading ? <LoginIcon /> : undefined}>
                 {loading ? <CircularProgress size={22} color="inherit" /> : "Login"}
               </Button>
-
-              <Divider>Quick demo</Divider>
-
-              <Button
-                variant="outlined"
-                onClick={async () => {
-                  setLoading(true);
-                  setEmail("admin@growra.com");
-                  setPassword("admin123");
-                  const result = await loginWithEmail("admin@growra.com", "admin123");
-                  if (!result.ok) {
-                    setLoading(false);
-                    setErrorMsg(result.error || "Login failed");
-                    return;
-                  }
-                  finishLogin();
-                }}
-              >
-                Super Admin
-              </Button>
-              <Stack direction="row" useFlexGap spacing={1} sx={{ flexWrap: "wrap" }}>
-                {quickStaff.map((s) => (
-                  <Chip
-                    key={s.id}
-                    icon={<BadgeOutlinedIcon />}
-                    label={s.name.split(" ")[0]}
-                    clickable
-                    onClick={async () => {
-                      setLoading(true);
-                      setEmail(s.email);
-                      setPassword("staff123");
-                      const result = await loginWithEmail("staff@growra.com", "staff123");
-                      if (!result.ok) {
-                        setLoading(false);
-                        setErrorMsg(result.error || "Login failed");
-                        return;
-                      }
-                      finishLogin();
-                    }}
-                  />
-                ))}
-              </Stack>
-              <Typography variant="caption" color="text.secondary">
-                Admin: admin@growra.com / admin123 · Staff: staff@growra.com / staff123
-              </Typography>
 
               <Box sx={{ textAlign: "center" }}>
                 <HeadphonesOutlinedIcon sx={{ fontSize: 16, verticalAlign: "middle", mr: 0.5 }} color="primary" />

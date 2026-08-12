@@ -100,6 +100,8 @@ interface AdminDataContextType {
     >,
     notes?: string,
   ) => void;
+  refreshProperties: () => Promise<void>;
+  upsertProperty: (item: PropertyItem) => void;
   approveProperty: (propertyId: string, note?: string) => void;
   rejectProperty: (propertyId: string, note: string) => void;
   assignPropertyToStaff: (propertyId: string, staffId: string, note?: string) => void;
@@ -412,7 +414,24 @@ export const AdminDataProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     propertyData: Omit<
       PropertyItem,
       "id" | "createdAt" | "verificationNotes" | "assignmentHistory" | "activityLogs" | "approvalStatus"
-    >,
+    > & {
+      description?: string;
+      amenities?: string[];
+      tags?: string[];
+      videoUrl?: string;
+      images?: string[];
+      address?: string;
+      state?: string;
+      pincode?: string;
+      carpetArea?: number;
+      balconies?: number;
+      facing?: string;
+      floors?: number;
+      parking?: number;
+      furnished?: string;
+      possession?: string;
+      constructionStatus?: string;
+    },
     notes?: string,
   ) => {
     if (!token) return;
@@ -420,15 +439,33 @@ export const AdminDataProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       .create(
         {
           title: propertyData.title,
+          description: propertyData.description,
           price: propertyData.price,
           city: propertyData.city,
           location: propertyData.location,
+          locality: propertyData.location,
+          address: propertyData.address,
+          state: propertyData.state,
+          pincode: propertyData.pincode,
           category: propertyData.category,
           listingPurpose: propertyData.listingPurpose,
+          purpose: propertyData.listingPurpose,
           bedrooms: propertyData.bedrooms,
           bathrooms: propertyData.bathrooms,
+          balconies: propertyData.balconies,
           areaSqft: propertyData.areaSqft,
+          carpetArea: propertyData.carpetArea,
+          facing: propertyData.facing,
+          floors: propertyData.floors,
+          parking: propertyData.parking,
+          furnished: propertyData.furnished,
+          possession: propertyData.possession,
+          constructionStatus: propertyData.constructionStatus,
+          amenities: propertyData.amenities,
+          tags: propertyData.tags,
           image: propertyData.image,
+          images: propertyData.images,
+          videoUrl: propertyData.videoUrl,
           isFeatured: propertyData.isFeatured,
           availability: propertyData.availability || "Live",
           notes,
@@ -988,6 +1025,8 @@ export const AdminDataProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         getUpcomingVisitReminders,
         getStaffPropertyAssignments,
         addProperty,
+        refreshProperties,
+        upsertProperty,
         approveProperty,
         rejectProperty,
         assignPropertyToStaff,

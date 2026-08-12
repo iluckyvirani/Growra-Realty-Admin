@@ -31,6 +31,7 @@ import { useAdminData } from "../context/AdminDataContext";
 import { PageHeader } from "../components/PageHeader";
 import { StatusChip } from "../components/SectionCard";
 import { PartnerKycPanel } from "../components/PartnerKycPanel";
+import { LoginHistoryPanel, formatLoginAt } from "../components/LoginHistoryPanel";
 
 function MetaCell({ label, value, emphasize }: { label: string; value?: string; emphasize?: "ok" | "warn" }) {
   return (
@@ -192,13 +193,14 @@ export function OwnerDetailPage() {
           <Box
             sx={{
               display: "grid",
-              gridTemplateColumns: { xs: "1fr 1fr", sm: "repeat(4, minmax(0, 1fr))" },
+              gridTemplateColumns: { xs: "1fr 1fr", sm: "repeat(3, minmax(0, 1fr))", md: "repeat(5, minmax(0, 1fr))" },
               gap: 2,
             }}
           >
             <MetaCell label="CITY" value={owner.city} />
             <MetaCell label="PORTFOLIO" value={owner.portfolioValue} />
             <MetaCell label="PREFERRED CONTACT" value={owner.preferredContact} />
+            <MetaCell label="LAST LOGIN" value={formatLoginAt(owner.lastLoginAt)} />
             <MetaCell
               label="BANK"
               value={owner.bankVerified ? "Verified" : "Pending"}
@@ -314,6 +316,8 @@ export function OwnerDetailPage() {
       </Card>
 
       <PartnerKycPanel partnerType="owner" partner={owner} showAccountControls={false} />
+
+      <LoginHistoryPanel userId={owner.id} />
 
       <Card sx={{ mb: 2, overflow: "hidden", border: "1px solid", borderColor: "divider", boxShadow: "none" }}>
         <Box sx={{ px: 2.25, py: 1.75, borderBottom: "1px solid", borderColor: "divider" }}>

@@ -22,6 +22,9 @@ import {
 import MenuIcon from "@mui/icons-material/Menu";
 import DashboardOutlinedIcon from "@mui/icons-material/DashboardOutlined";
 import HomeWorkOutlinedIcon from "@mui/icons-material/HomeWorkOutlined";
+import ApartmentOutlinedIcon from "@mui/icons-material/ApartmentOutlined";
+import VideoLibraryOutlinedIcon from "@mui/icons-material/VideoLibraryOutlined";
+import WallpaperOutlinedIcon from "@mui/icons-material/WallpaperOutlined";
 import MarkEmailUnreadOutlinedIcon from "@mui/icons-material/MarkEmailUnreadOutlined";
 import EventAvailableOutlinedIcon from "@mui/icons-material/EventAvailableOutlined";
 import ChatBubbleOutlineOutlinedIcon from "@mui/icons-material/ChatBubbleOutlineOutlined";
@@ -100,6 +103,25 @@ export function AdminLayout() {
       icon: <HomeWorkOutlinedIcon fontSize="small" />,
       badge: pendingCount || undefined,
     },
+    {
+      label: "Growra properties",
+      path: "/growra-properties",
+      icon: <ApartmentOutlinedIcon fontSize="small" />,
+    },
+    {
+      label: "Shorts",
+      path: "/shorts",
+      icon: <VideoLibraryOutlinedIcon fontSize="small" />,
+    },
+    ...(!isStaff
+      ? [
+          {
+            label: "Hero banner",
+            path: "/hero-banner",
+            icon: <WallpaperOutlinedIcon fontSize="small" />,
+          } as NavItem,
+        ]
+      : []),
     {
       label: "Inquiries",
       path: "/inquiries",

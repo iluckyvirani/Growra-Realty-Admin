@@ -31,6 +31,7 @@ import VerifiedUserIcon from "@mui/icons-material/VerifiedUser";
 import VisibilityOutlinedIcon from "@mui/icons-material/VisibilityOutlined";
 import { useAdminData } from "../context/AdminDataContext";
 import { PageHeader } from "../components/PageHeader";
+import { formatLoginAt } from "../components/LoginHistoryPanel";
 
 export function OwnersAgentsPage() {
   const navigate = useNavigate();
@@ -126,6 +127,7 @@ export function OwnersAgentsPage() {
                 <TableCell sx={{ fontWeight: 800 }}>Portfolio</TableCell>
                 <TableCell sx={{ fontWeight: 800 }}>Listings</TableCell>
                 <TableCell sx={{ fontWeight: 800 }}>Verification</TableCell>
+                <TableCell sx={{ fontWeight: 800 }}>Last login</TableCell>
                 <TableCell align="right" sx={{ fontWeight: 800 }}>
                   Open
                 </TableCell>
@@ -190,6 +192,11 @@ export function OwnersAgentsPage() {
                         sx={{ fontWeight: 700 }}
                       />
                     </TableCell>
+                    <TableCell>
+                      <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                        {formatLoginAt(owner.lastLoginAt)}
+                      </Typography>
+                    </TableCell>
                     <TableCell align="right" onClick={(e) => e.stopPropagation()}>
                       <Button
                         size="small"
@@ -217,6 +224,7 @@ export function OwnersAgentsPage() {
                 <TableCell sx={{ fontWeight: 800 }}>Listings</TableCell>
                 <TableCell sx={{ fontWeight: 800 }}>Rating</TableCell>
                 <TableCell sx={{ fontWeight: 800 }}>Status</TableCell>
+                <TableCell sx={{ fontWeight: 800 }}>Last login</TableCell>
                 <TableCell align="right" sx={{ fontWeight: 800 }}>
                   Open
                 </TableCell>
@@ -288,6 +296,11 @@ export function OwnersAgentsPage() {
                     </TableCell>
                     <TableCell>
                       <Chip label={agent.status} size="small" color="success" sx={{ fontWeight: 700 }} />
+                    </TableCell>
+                    <TableCell>
+                      <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                        {formatLoginAt(agent.lastLoginAt)}
+                      </Typography>
                     </TableCell>
                     <TableCell align="right" onClick={(e) => e.stopPropagation()}>
                       <Button

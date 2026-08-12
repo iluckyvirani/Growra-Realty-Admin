@@ -24,6 +24,7 @@ import { useAuth } from "../context/AuthContext";
 import { PageHeader } from "../components/PageHeader";
 import { StatusChip } from "../components/SectionCard";
 import { adminSupportApi } from "../lib/admin-support-api";
+import { LoginHistoryPanel, formatLoginAt } from "../components/LoginHistoryPanel";
 import type { EndUserBuyer } from "../data/mockData";
 
 export function UserDetailPage() {
@@ -169,16 +170,14 @@ export function UserDetailPage() {
                 {user.budgetRange?.trim() && user.budgetRange !== "—" ? user.budgetRange : "—"}
               </Typography>
             </Box>
-            {user.lastActiveAt ? (
-              <Box>
-                <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 700, display: "block" }}>
-                  LAST ACTIVE
-                </Typography>
-                <Typography variant="body2" sx={{ fontWeight: 600 }}>
-                  {user.lastActiveAt}
-                </Typography>
-              </Box>
-            ) : null}
+            <Box>
+              <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 700, display: "block" }}>
+                LAST LOGIN
+              </Typography>
+              <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                {formatLoginAt(user.lastLoginAt || user.lastActiveAt)}
+              </Typography>
+            </Box>
           </Box>
         </Box>
 
@@ -218,6 +217,8 @@ export function UserDetailPage() {
           ))}
         </Box>
       </Card>
+
+      <LoginHistoryPanel userId={user.id} />
 
       <Card sx={{ mb: 2, overflow: "hidden" }}>
         <Box sx={{ px: 2, py: 1.5, borderBottom: "1px solid", borderColor: "divider" }}>

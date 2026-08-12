@@ -21,6 +21,8 @@ export interface StaffMember {
   activePropertiesAssigned: number;
   activeInquiriesAssigned: number;
   status: "Active" | "On Leave" | "Inactive";
+  registeredDate?: string;
+  lastLoginAt?: string | null;
 }
 
 export interface DealerAgency {
@@ -47,6 +49,7 @@ export interface AgentProfile {
   rating: number;
   status: "Active Agent" | "Inactive" | "Blocked";
   registeredDate: string;
+  lastLoginAt?: string | null;
   city: string;
   address?: string;
   citiesServed: string[];
@@ -74,6 +77,7 @@ export interface PropertyOwner {
   portfolioValue: string;
   city: string;
   registeredDate: string;
+  lastLoginAt?: string | null;
   address?: string;
   panLast4?: string;
   aadhaarLast4?: string;
@@ -120,7 +124,8 @@ export interface EndUserBuyer {
   savedWishlistCount: number;
   totalInquiriesSubmitted: number;
   registeredDate: string;
-  lastActiveAt?: string;
+  lastLoginAt?: string | null;
+  lastActiveAt?: string | null;
 }
 
 export interface PropertyAssignmentLog {

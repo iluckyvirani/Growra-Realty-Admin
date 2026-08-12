@@ -28,6 +28,7 @@ import MarkEmailReadIcon from "@mui/icons-material/MarkEmailRead";
 import VisibilityOutlinedIcon from "@mui/icons-material/VisibilityOutlined";
 import { useAdminData } from "../context/AdminDataContext";
 import { PageHeader } from "../components/PageHeader";
+import { formatLoginAt } from "../components/LoginHistoryPanel";
 import { ApiError } from "../lib/api";
 
 export function UsersPage() {
@@ -131,6 +132,7 @@ export function UsersPage() {
               <TableCell>Budget</TableCell>
               <TableCell>Wishlist & inquiries</TableCell>
               <TableCell>Registered</TableCell>
+              <TableCell>Last login</TableCell>
               <TableCell align="right">Open</TableCell>
             </TableRow>
           </TableHead>
@@ -224,6 +226,12 @@ export function UsersPage() {
                     </Typography>
                   </TableCell>
 
+                  <TableCell>
+                    <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                      {formatLoginAt(user.lastLoginAt || user.lastActiveAt)}
+                    </Typography>
+                  </TableCell>
+
                   <TableCell align="right" onClick={(e) => e.stopPropagation()}>
                     <Button
                       size="small"
@@ -238,7 +246,7 @@ export function UsersPage() {
             })}
             {sortedUsers.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={7} align="center" sx={{ py: 6 }}>
+                <TableCell colSpan={8} align="center" sx={{ py: 6 }}>
                   <Typography color="text.secondary" variant="body2">
                     No website buyers yet. Buyers appear here when they register on the site, or add one
                     manually.

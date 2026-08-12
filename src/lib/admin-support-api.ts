@@ -42,6 +42,20 @@ export const adminSupportApi = {
   getUser: (id: string, token: string) =>
     api<Ok<Record<string, unknown>>>(`/admin/users/${id}`, { token }),
 
+  loginHistory: (id: string, token: string) =>
+    api<
+      Ok<{
+        lastLoginAt: string | null;
+        history: Array<{
+          id: string;
+          loggedAt: string;
+          source: string;
+          ip: string | null;
+          userAgent: string | null;
+        }>;
+      }>
+    >(`/admin/users/${id}/login-history`, { token }),
+
   createUser: (
     payload: {
       name: string;
